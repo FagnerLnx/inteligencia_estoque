@@ -1,0 +1,61 @@
+# LogiNexo - Configurações Globais
+
+project:
+  name: "LogiNexo - Monitor de Inventário"
+  version: "1.0.0"
+  environment: "development"
+
+database:
+  path: "data/database/loginexo.db"
+  backup_path: "data/backups/"
+  
+collectors:
+  ibge:
+    enabled: true
+    retry_attempts: 3
+    timeout: 30
+    tables:
+      - "1612"
+      - "1846"
+      - "6442"
+  
+  b3:
+    enabled: true
+    rate_limit_seconds: 2
+    empresas_automotivo:
+      - "PCAR3"
+      - "MOVI3"
+    empresas_consumo:
+      - "ABEV3"
+      - "JBSS3"
+
+processors:
+  outlier_detection:
+    enabled: true
+    method: "iqr"
+    threshold: 1.5
+  
+  benchmark:
+    min_sample_size: 5
+    confidence_threshold: 0.7
+
+generators:
+  pdf:
+    template: "templates/relatorio_base.html"
+    page_size: "A4"
+    color_scheme: "azul_escuro"
+  
+  charts:
+    style: "seaborn"
+    dpi: 300
+    format: "png"
+
+scheduler:
+  enabled: false
+  timezone: "America/Sao_Paulo"
+
+logging:
+  level: "INFO"
+  file: "logs/loginexo.log"
+  max_bytes: 10485760
+  backup_count: 5

@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Dados e outputs
+data/raw/*
+data/processed/*
+data/cache/*
+data/database/*.db
+data/backups/*
+outputs/*
+!outputs/.gitkeep
+
+# Logs
+logs/*.log
+
+# Secrets
+.env
+*.key
+*.pem
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testes
+.pytest_cache/
+.coverage
+htmlcov/
+backup_root/
